@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niccolò — Eleganza Sprezzatura | Made in Paraguay</title>
+<meta name="description" content="Niccolò. Designed for you. Camisas de lino, lino pants, shorts y sandalias. Est. 2020 · Made in Paraguay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. IDENTIDAD DE MARCA (sacada del Instagram @niccolo.py)
+   Marfil + arena + lino, chocolate como tinta, bordó de acento
+   ========================================================= */
+:root{
+  --ivory:#faf8f4;      /* fondo de los posts con frases */
+  --sand:#ede4d7;       /* fondo arena de las fotos de producto */
+  --linen:#d9cbb5;      /* lino */
+  --taupe:#a8957f;
+  --chocolate:#4a3428;  /* "Chocolate + Marfil" */
+  --bordo:#6b1e23;      /* acento Holiday / Gift */
+  --ink:#1f1c19;
+  --muted:#8a8177;
+  --line:#e3dacd;
+  --serif:'Cormorant Garamond', 'Didot', Georgia, serif;
+  --sans:'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --max:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--ivory);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{width:min(100% - 2.5rem, var(--max));margin-inline:auto}
+
+/* Tipografía estilo "posts con frases": serif en mayúsculas muy espaciada */
+.spaced{font-family:var(--serif);text-transform:uppercase;letter-spacing:.38em;font-weight:500}
+.eyebrow{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--taupe);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08}
+h2{font-size:clamp(2.1rem,4.2vw,3.2rem)}
+h2 em,h1 em{font-style:italic}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 2.2rem;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400;border:1px solid var(--chocolate);transition:.3s}
+.btn-dark{background:var(--chocolate);color:var(--ivory)}
+.btn-dark:hover{background:transparent;color:var(--chocolate)}
+.btn-ghost{color:var(--chocolate)}
+.btn-ghost:hover{background:var(--chocolate);color:var(--ivory)}
+.btn-bordo{background:var(--bordo);border-color:var(--bordo);color:var(--ivory)}
+.btn-bordo:hover{background:transparent;color:var(--bordo)}
+.btn-block{width:100%}
+.link-line{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:.25rem}
+
+/* Luz de sol filtrada — la firma visual de sus fotos */
+.sun{position:relative;overflow:hidden;background:var(--sand)}
+.sun::before{content:"";position:absolute;inset:-25%;pointer-events:none;z-index:1;
+  background:
+    repeating-linear-gradient(118deg,transparent 0 80px,rgba(90,62,35,.09) 80px 135px,transparent 135px 210px),
+    radial-gradient(ellipse at 85% 10%,rgba(255,248,232,.75),transparent 45%),
+    radial-gradient(ellipse at 10% 90%,rgba(90,62,35,.10),transparent 50%);
+  filter:blur(16px);mix-blend-mode:multiply}
+
+/* ---------- Barra superior ---------- */
+.announce{background:var(--chocolate);color:var(--sand);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;text-align:center;padding:.6rem 1rem}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.logo{text-align:center;line-height:1}
+.logo b{display:block;font-family:var(--serif);font-weight:400;font-size:1.75rem;letter-spacing:.42em;margin-right:-.42em}
+.logo small{display:block;font-family:var(--serif);font-style:italic;font-size:.72rem;letter-spacing:.12em;color:var(--muted);margin-top:.35rem}
+.nav-links{display:flex;gap:2rem;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
+.nav-links a{position:relative;padding:.3rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--chocolate);transition:.3s}
+.nav-links a:hover::after{width:100%}
+.nav-links .woman{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.05em;font-size:.95rem;color:var(--bordo)}
+.nav-actions{display:flex;justify-content:flex-end;align-items:center;gap:.5rem}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;position:relative;border-radius:50%;transition:.2s}
+.icon-btn:hover{background:var(--sand)}
+.icon-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.3}
+.cart-count{position:absolute;top:3px;right:1px;background:var(--bordo);color:var(--ivory);font-size:.62rem;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:500;padding:0 4px;transform:scale(0);transition:.25s}
+.cart-count.show{transform:scale(1)}
+.menu-toggle{display:none}
+.nav-close{display:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(3rem,7vw,5.5rem) 0 clamp(3.5rem,7vw,6rem)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.hero-text .eyebrow{display:block;margin-bottom:1.6rem}
+.hero h1{font-size:clamp(3.2rem,6.4vw,6.2rem);margin-bottom:1.6rem;letter-spacing:-.01em}
+.hero h1 em{color:var(--taupe)}
+.hero p{max-width:420px;color:var(--muted);font-size:1.02rem;margin-bottom:2.4rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-meta{display:flex;gap:2.5rem;margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.hero-meta div{font-family:var(--serif);font-size:1.6rem;line-height:1.1}
+.hero-meta small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.collage{position:relative;aspect-ratio:1/1.02}
+.collage figure{position:absolute;overflow:hidden;box-shadow:0 30px 60px -30px rgba(74,52,40,.35)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{left:0;top:8%;width:46%;height:78%;animation:rise 1s .1s both}
+.collage .c2{left:50%;top:0;width:44%;height:50%;animation:rise 1s .25s both}
+.collage .c3{left:50%;top:54%;width:44%;height:46%;animation:rise 1s .4s both}
+.collage .tag{position:absolute;left:-4%;bottom:4%;z-index:3;background:var(--ivory);padding:.9rem 1.3rem;font-family:var(--serif);font-style:italic;font-size:1.05rem;box-shadow:0 10px 30px -12px rgba(0,0,0,.2);animation:rise 1s .6s both}
+.collage .tag small{display:block;font-style:normal;font-family:var(--sans);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- Destacadas (estilo historias de Instagram) ---------- */
+.highlights{border-block:1px solid var(--line);padding:2.2rem 0}
+.hl-row{display:flex;justify-content:center;gap:clamp(1rem,3vw,2.6rem);overflow-x:auto;scrollbar-width:none;padding:0 1rem}
+.hl-row::-webkit-scrollbar{display:none}
+.hl{display:flex;flex-direction:column;align-items:center;gap:.6rem;flex-shrink:0;font-size:.82rem}
+.hl-circle{width:86px;height:86px;border-radius:50%;padding:4px;border:1px solid var(--line);transition:.3s}
+.hl svg{width:100%;height:100%}
+.hl:hover .hl-circle{transform:translateY(-3px);border-color:var(--taupe)}
+
+/* ---------- Frase (como sus posts tipográficos) ---------- */
+.quote{background:var(--ivory);text-align:center;padding:clamp(5rem,10vw,8rem) 1.5rem}
+.quote .vline{width:1px;height:70px;background:var(--ink);margin:0 auto 2.6rem;opacity:.8}
+.quote-text{font-size:clamp(.8rem,1.6vw,1.05rem);line-height:2.2;max-width:760px;margin:0 auto;min-height:4.6em;transition:opacity .6s}
+.quote-text b{font-weight:600}
+.quote .sign{margin-top:2.6rem;font-size:.62rem;color:var(--muted)}
+
+/* ---------- Secciones ---------- */
+section{padding:clamp(4rem,9vw,7rem) 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.section-head p{color:var(--muted);max-width:400px}
+
+/* ---------- Colecciones ---------- */
+.collections-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:260px;gap:1rem}
+.coll{position:relative;overflow:hidden;display:flex;align-items:end;padding:1.4rem;cursor:pointer;grid-column:span 2}
+.coll:nth-child(1){grid-column:span 3;grid-row:span 2}
+.coll:nth-child(2){grid-column:span 3}
+.coll:nth-child(3){grid-column:span 3}
+.coll:nth-child(4),.coll:nth-child(5){grid-column:span 3}
+.coll img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.coll:hover img{transform:scale(1.05)}
+.coll::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(31,28,25,.45))}
+.coll-info{position:relative;z-index:1;color:var(--ivory);width:100%;display:flex;justify-content:space-between;align-items:end}
+.coll small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+.coll h3{font-size:2rem;font-weight:400}
+.coll .arrow{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid;padding-bottom:.2rem;opacity:0;transform:translateX(-8px);transition:.4s}
+.coll:hover .arrow{opacity:1;transform:none}
+
+/* ---------- Tienda ---------- */
+.shop{background:#fff}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap}
+.filter{padding:.5rem 1.1rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line);border-radius:30px;transition:.25s}
+.filter:hover{border-color:var(--chocolate)}
+.filter.active{background:var(--chocolate);color:var(--ivory);border-color:var(--chocolate)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6rem 1.4rem}
+.product{display:flex;flex-direction:column;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.p-media{position:relative;aspect-ratio:3/4;margin-bottom:1rem;background:var(--sand);overflow:hidden}
+.p-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.p-media .ph{position:absolute;inset:0;display:grid;place-items:center}
+.p-media .ph svg{width:48%;position:relative;z-index:2}
+.product:hover img{transform:scale(1.05)}
+.badge{position:absolute;top:.8rem;left:.8rem;z-index:3;background:var(--ivory);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;padding:.3rem .65rem}
+.badge.sale{background:var(--bordo);color:var(--ivory)}
+.quick{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;z-index:3;background:rgba(250,248,244,.97);padding:.8rem;transform:translateY(125%);transition:.4s cubic-bezier(.2,.7,.2,1)}
+.product:hover .quick,.product:focus-within .quick{transform:none}
+.quick-label{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:.5rem}
+.sizes{display:flex;gap:.3rem;justify-content:center;flex-wrap:wrap}
+.size{min-width:36px;height:32px;border:1px solid var(--line);font-size:.74rem;padding:0 .4rem;transition:.2s}
+.size:hover{background:var(--chocolate);color:var(--ivory);border-color:var(--chocolate)}
+.p-name{font-family:var(--serif);font-size:1.2rem;font-weight:400;line-height:1.2}
+.p-meta{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-top:.3rem}
+.p-cat{font-size:.64rem;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+.price{font-size:.88rem;font-weight:400;white-space:nowrap}
+.price s{color:var(--muted);margin-right:.4rem;font-size:.78rem}
+.swatches{display:flex;gap:.35rem;margin-top:.6rem}
+.swatch{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.14)}
+.mobile-add{display:none;margin-top:.8rem}
+
+/* ---------- Gift card ---------- */
+.gift{background:var(--sand)}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.gift-img{aspect-ratio:4/5;overflow:hidden;position:relative}
+.gift-img img{width:100%;height:100%;object-fit:cover}
+.seal{position:absolute;right:8%;bottom:8%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b08a5a,#8a6638 60%,#6d4f2a);display:grid;place-items:center;color:#f3e6cf;font-family:var(--serif);font-size:1.6rem;font-style:italic;box-shadow:0 8px 20px rgba(0,0,0,.25),inset 0 0 0 6px rgba(0,0,0,.08)}
+.gift h2{margin:1rem 0 1.2rem}
+.gift p{color:var(--muted);max-width:460px;margin-bottom:1.8rem}
+.amounts{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.amount{padding:.8rem 1.2rem;border:1px solid var(--taupe);font-size:.85rem;transition:.2s;background:transparent}
+.amount.active,.amount:hover{background:var(--chocolate);color:var(--ivory);border-color:var(--chocolate)}
+.gift-note{font-size:.78rem!important;margin-top:1rem}
+
+/* ---------- Local ---------- */
+.store-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.store-img{aspect-ratio:4/5;overflow:hidden}
+.store-img img{width:100%;height:100%;object-fit:cover}
+.store h2{margin:1rem 0 1.2rem}
+.store p{color:var(--muted);max-width:460px}
+.store-info{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin:2.2rem 0;padding-block:1.8rem;border-block:1px solid var(--line)}
+.store-info strong{display:block;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400;color:var(--taupe);margin-bottom:.3rem}
+.store-info span{font-family:var(--serif);font-size:1.2rem}
+
+/* ---------- Instagram ---------- */
+.insta{text-align:center;padding-bottom:0}
+.insta h2{margin:.6rem 0 .3rem}
+.insta-handle{color:var(--muted);display:inline-block;margin-bottom:2.6rem;border-bottom:1px solid var(--line)}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.insta-item{aspect-ratio:4/5;position:relative;overflow:hidden;display:block;background:var(--ivory)}
+.insta-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.insta-item:hover img{transform:scale(1.06)}
+.insta-item.text{display:grid;place-items:center;padding:1rem;border:1px solid var(--line)}
+.insta-item.text p{font-size:.58rem;line-height:2}
+.insta-item.text small{position:absolute;bottom:12%;left:0;right:0;font-size:.5rem;color:var(--muted)}
+
+/* ---------- Niccolò Club ---------- */
+.club{text-align:center;background:var(--ivory)}
+.club .vline{width:1px;height:50px;background:var(--ink);margin:0 auto 2rem;opacity:.7}
+.club p{color:var(--muted);max-width:480px;margin:1rem auto 2.2rem}
+.club-form{display:flex;max-width:480px;margin:0 auto;border-bottom:1px solid var(--chocolate)}
+.club-form input{flex:1;background:none;border:none;padding:1rem 0;font:inherit;outline:none;color:var(--ink)}
+.club-form button{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}
+.club-alt{margin-top:1.6rem;font-size:.85rem;color:var(--muted)}
+.club-alt a{color:var(--chocolate);border-bottom:1px solid}
+
+/* ---------- Footer ---------- */
+footer{background:#2a211b;color:#c9bcae;padding:5rem 0 2rem;font-size:.86rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:3rem}
+footer .logo{text-align:left;display:inline-block;color:var(--ivory);margin-bottom:1.4rem}
+footer .logo small{color:#a89a8b}
+footer h4{color:var(--ivory);font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;margin-bottom:1.2rem}
+footer ul{list-style:none;display:grid;gap:.6rem}
+footer a:hover,footer button:hover{color:var(--ivory)}
+footer button{text-align:left;font-size:.86rem;color:#c9bcae}
+.socials{display:flex;gap:.6rem;margin-top:1.4rem}
+.socials a{width:38px;height:38px;border:1px solid #4d4037;border-radius:50%;display:grid;place-items:center;transition:.2s}
+.socials a:hover{background:var(--ivory);color:var(--chocolate)}
+.socials svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+.foot-bottom{border-top:1px solid #3d322a;margin-top:3.5rem;padding-top:1.6rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.72rem;color:#8f8173}
+.payments{display:flex;gap:.45rem;flex-wrap:wrap}
+.payments span{border:1px solid #4d4037;padding:.2rem .55rem;font-size:.62rem;letter-spacing:.1em}
+
+/* ---------- Carrito ---------- */
+.overlay{position:fixed;inset:0;background:rgba(42,33,27,.4);opacity:0;pointer-events:none;transition:.35s;z-index:90}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--ivory);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.6rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.7rem}
+.ship-bar{padding:1rem 1.6rem;border-bottom:1px solid var(--line);font-size:.8rem}
+.ship-track{height:2px;background:var(--line);margin-top:.6rem;overflow:hidden}
+.ship-fill{height:100%;background:var(--chocolate);width:0;transition:width .4s}
+.drawer-body{flex:1;overflow-y:auto;padding:0 1.6rem}
+.empty{text-align:center;padding:4rem 0;color:var(--muted)}
+.empty p{font-family:var(--serif);font-size:1.3rem;font-style:italic;margin-bottom:1.4rem}
+.line{display:grid;grid-template-columns:78px 1fr auto;gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.line-img{aspect-ratio:3/4;background:var(--sand);display:grid;place-items:center;overflow:hidden}
+.line-img img{width:100%;height:100%;object-fit:cover}
+.line-img svg{width:58%}
+.line h5{font-family:var(--serif);font-size:1.08rem;font-weight:400;line-height:1.2}
+.line small{color:var(--muted);font-size:.74rem;display:block;margin:.2rem 0 .6rem}
+.qty{display:inline-flex;border:1px solid var(--line);align-items:center}
+.qty button{width:30px;height:30px}
+.qty button:hover{background:var(--sand)}
+.qty span{width:28px;text-align:center;font-size:.85rem}
+.line-right{display:flex;flex-direction:column;justify-content:space-between;align-items:end;font-size:.86rem}
+.remove{font-size:.68rem;color:var(--muted);text-decoration:underline}
+.drawer-foot{padding:1.4rem 1.6rem;border-top:1px solid var(--line);background:#fff}
+.totals{display:grid;gap:.4rem;margin-bottom:1.2rem;font-size:.86rem}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font-size:1rem;font-weight:500;border-top:1px solid var(--line);padding-top:.7rem;margin-top:.3rem}
+.drawer-foot .note{font-size:.72rem;color:var(--muted);text-align:center;margin-top:.8rem}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:.3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-box{background:var(--ivory);width:min(560px,100%);max-height:90vh;overflow-y:auto;padding:2.4rem;position:relative;transform:translateY(16px);transition:.3s}
+.modal.open .modal-box{transform:none}
+.modal-close{position:absolute;top:1rem;right:1rem}
+.modal-box h3{font-size:2.1rem;margin-bottom:1rem}
+.modal-box p,.modal-box li{color:var(--muted);font-size:.9rem;margin-bottom:.7rem}
+.modal-box ul{padding-left:1.1rem}
+.form-grid{display:grid;gap:.9rem;margin-top:1.2rem}
+.form-grid label{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;display:grid;gap:.35rem}
+.form-grid input,.form-grid select{font:inherit;font-size:.92rem;padding:.8rem;border:1px solid var(--line);background:#fff;outline:none;text-transform:none;letter-spacing:0}
+.form-grid input:focus,.form-grid select:focus{border-color:var(--chocolate)}
+.summary-mini{background:#fff;padding:1rem;font-size:.85rem;border:1px solid var(--line)}
+.summary-mini div{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+
+/* ---------- Toast & WhatsApp ---------- */
+.toast{visibility:hidden;position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,150%);background:var(--chocolate);color:var(--ivory);padding:.9rem 1.4rem;font-size:.84rem;z-index:130;transition:.35s cubic-bezier(.2,.7,.2,1);display:flex;gap:.9rem;align-items:center;white-space:nowrap;max-width:calc(100% - 2rem)}
+.toast.show{visibility:visible;transform:translate(-50%,0)}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.toast button{text-decoration:underline;font-size:.78rem;color:var(--linen)}
+.wa-float{position:fixed;bottom:1.4rem;right:1.4rem;width:54px;height:54px;border-radius:50%;background:var(--chocolate);display:grid;place-items:center;z-index:80;box-shadow:0 8px 24px rgba(42,33,27,.3);transition:.25s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:26px;height:26px;fill:var(--ivory)}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1024px){
+  .products{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .nav-links{gap:1.3rem}
+}
+@media (max-width:880px){
+  .menu-toggle,.nav-close{display:grid}
+  .nav-close{position:absolute;top:1.2rem;right:1.2rem}
+  .nav-links{position:fixed;top:0;left:0;height:100vh;height:100dvh;width:min(320px,85%);background:var(--ivory);flex-direction:column;padding:6rem 2.2rem 2rem;gap:1.7rem;font-size:.82rem;transform:translateX(-100%);transition:.45s cubic-bezier(.2,.7,.2,1);z-index:95;border-right:1px solid var(--line)}
+  .nav-links.open{transform:none}
+  .nav{height:74px}
+  .logo b{font-size:1.4rem}
+  .nav-actions .ig{display:none}
+  .hero-grid,.gift-grid,.store-grid{grid-template-columns:1fr}
+  .collage{max-width:560px;width:100%;margin:0 auto}
+  .collections-grid{grid-template-columns:1fr 1fr;grid-auto-rows:240px}
+  .coll,.coll:nth-child(n){grid-column:auto;grid-row:auto}
+  .coll:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .coll:nth-child(5){grid-column:span 2}
+  .coll .arrow{opacity:1;transform:none}
+  .gift-img,.store-img{aspect-ratio:4/4.2}
+}
+@media (max-width:640px){
+  .products{grid-template-columns:repeat(2,1fr);gap:2rem .8rem}
+  .quick{display:none}
+  .mobile-add{display:block}
+  .mobile-add select{width:100%;padding:.5rem;font:inherit;font-size:.8rem;border:1px solid var(--line);background:#fff;margin-bottom:.4rem}
+  .mobile-add .btn{padding:.7rem;font-size:.62rem;width:100%}
+  .p-meta{flex-direction:column;gap:.1rem}
+  .p-name{font-size:1.08rem}
+  .hero-meta{gap:1.6rem}
+  .hero-meta div{font-size:1.3rem}
+  .hero-ctas .btn{flex:1;padding-inline:.8rem;letter-spacing:.16em}
+  .announce{font-size:.58rem;letter-spacing:.2em}
+  .eyebrow{letter-spacing:.24em}
+  .hero-meta small{letter-spacing:.14em}
+  .wa-float{width:48px;height:48px;bottom:1rem;right:1rem}
+  .hl-row{justify-content:flex-start}
+  .hl-circle{width:74px;height:74px}
+  .collections-grid{grid-auto-rows:200px}
+  .coll h3{font-size:1.5rem}
+  .store-info{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .foot-grid{grid-template-columns:1fr;gap:2.2rem}
+  .modal-box{padding:1.8rem 1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="announce">Designed for you · Est. 2020 · Made in Paraguay</div>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav">
+    <div>
+      <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      <nav class="nav-links" id="navLinks">
+        <button class="icon-btn nav-close" id="navClose" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <a href="#tienda">Tienda</a>
+        <a href="#colecciones">Colecciones</a>
+        <a href="#gift">Gift Card</a>
+        <a href="#local">Local</a>
+        <a class="woman" href="https://www.instagram.com/niccolo.woman/" target="_blank" rel="noopener">Woman</a>
+      </nav>
+    </div>
+    <a href="#" class="logo"><b>NICCOLÒ</b><small>Eleganza Sprezzatura</small></a>
+    <div class="nav-actions">
+      <a class="icon-btn ig" href="https://www.instagram.com/niccolo.py/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg>
+      </a>
+      <button class="icon-btn" id="cartBtn" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Niccolò presents · Summer Collection ’27</span>
+      <h1>Designed <em>for you.</em></h1>
+      <p>Camisas de lino, lino pants y esenciales de verano. Telas frescas, tonos naturales y la elegancia relajada de la <i>sprezzatura</i>.</p>
+      <div class="hero-ctas">
+        <a href="#tienda" class="btn btn-dark">Comprar ahora</a>
+        <a href="#colecciones" class="btn btn-ghost">Ver colecciones</a>
+      </div>
+      <div class="hero-meta">
+        <div>Lino<small>Tela protagonista</small></div>
+        <div>2020<small>Desde</small></div>
+        <div>PY<small>Made in Paraguay</small></div>
+      </div>
+    </div>
+    <div class="collage">
+      <figure class="c1 sun"><img src="img/modelo.jpg" alt="Look de verano: camisa de lino arena y pantalón oscuro"></figure>
+      <figure class="c2 sun"><img src="img/camisa-lino.jpg" alt="Camisa de lino arena"></figure>
+      <figure class="c3 sun"><img src="img/rayadas-colgadas.jpg" alt="Camisas rayadas de lino"></figure>
+      <div class="tag"><small>Summer ’27</small>Lino natural</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTACADAS ================= -->
+<div class="highlights">
+  <div class="hl-row" id="highlights"></div>
+</div>
+
+<!-- ================= COLECCIONES ================= -->
+<section id="colecciones">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Colecciones</span><h2>El verano, <em>en lino</em></h2></div>
+      <p>Piezas pensadas para combinarse entre sí: tonos arena, marfil, piedra y chocolate que funcionan juntos todo el año.</p>
+    </div>
+    <div class="collections-grid" id="collectionsGrid"></div>
+  </div>
+</section>
+
+<!-- ================= FRASE ================= -->
+<div class="quote">
+  <div class="vline"></div>
+  <p class="quote-text spaced" id="quoteText"></p>
+  <p class="sign spaced">Niccolò</p>
+</div>
+
+<!-- ================= TIENDA ================= -->
+<section class="shop" id="tienda">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Tienda online</span><h2>Lo más <em>elegido</em></h2></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<!-- ================= GIFT CARD ================= -->
+<section class="gift" id="gift">
+  <div class="container gift-grid">
+    <div class="gift-img sun"><img src="img/giftcard.jpg" alt="Gift Card corporativo Niccolò"><div class="seal">NC</div></div>
+    <div>
+      <span class="eyebrow">Niccolò presents</span>
+      <h2>Gift Card <em>Corporativo</em></h2>
+      <p>A special gift for you. Regalá Niccolò a tu equipo, clientes o a quien quieras: una tarjeta en sobre lacrado, para que cada uno elija lo suyo en el local o en la tienda online.</p>
+      <div class="amounts" id="amounts"></div>
+      <button class="btn btn-bordo" id="addGift">Agregar Gift Card</button>
+      <p class="gift-note">¿Pedido corporativo por cantidad? <a href="#" class="wa-link" style="border-bottom:1px solid">Escribinos por WhatsApp</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCAL ================= -->
+<section class="store" id="local">
+  <div class="container store-grid">
+    <div>
+      <span class="eyebrow">Ubicación</span>
+      <h2>Visitá nuestro <em>local</em></h2>
+      <p>Vení a probarte las prendas, sentir las telas y recibir asesoramiento personalizado. Te esperamos con la misma atención al detalle que ponemos en cada camisa.</p>
+      <div class="store-info">
+        <div><strong>Dirección</strong><span id="storeAddress"></span></div>
+        <div><strong>Horario</strong><span id="storeHours"></span></div>
+        <div><strong>WhatsApp</strong><span id="waDisplay"></span></div>
+        <div><strong>Envíos</strong><span>Todo el país</span></div>
+      </div>
+      <a class="btn btn-dark" id="mapsBtn" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="store-img"><img src="img/local.jpg" alt="Fachada del local Niccolò"></div>
+  </div>
+</section>
+
+<!-- ================= INSTAGRAM ================= -->
+<section class="insta">
+  <div class="container">
+    <span class="eyebrow">Comunidad</span>
+    <h2>Seguinos en Instagram</h2>
+    <a class="insta-handle" href="https://www.instagram.com/niccolo.py/" target="_blank" rel="noopener">@niccolo.py</a>
+  </div>
+  <div class="insta-grid" id="instaGrid"></div>
+</section>
+
+<!-- ================= NICCOLÒ CLUB ================= -->
+<section class="club">
+  <div class="container">
+    <div class="vline"></div>
+    <span class="eyebrow">Niccolò Club</span>
+    <h2>Sé parte del <em>Club</em></h2>
+    <p>Lanzamientos, reposiciones y beneficios exclusivos antes que nadie. Más de 700 miembros ya forman parte.</p>
+    <form class="club-form" id="clubForm">
+      <input type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico">
+      <button type="submit">Unirme →</button>
+    </form>
+    <p class="club-alt">o uníte al canal desde <a href="https://www.instagram.com/niccolo.py/" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contacto">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><b>NICCOLÒ</b><small>Eleganza Sprezzatura</small></a>
+        <p>Designed for you.<br>Est. 2020 · Made in Paraguay</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/niccolo.py/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="https://www.instagram.com/niccolo.woman/" target="_blank" rel="noopener" aria-label="Niccolò Woman"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></a>
+          <a href="#" class="wa-link" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#tienda" data-filter="Camisas">Camisas</a></li>
+          <li><a href="#tienda" data-filter="Lino Pants">Lino Pants</a></li>
+          <li><a href="#tienda" data-filter="Shorts">Shorts</a></li>
+          <li><a href="#tienda" data-filter="Sandalias">Sandalias</a></li>
+          <li><a href="#gift">Gift Card</a></li>
+          <li><a href="https://www.instagram.com/niccolo.woman/" target="_blank" rel="noopener">Niccolò Woman</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Información</h4>
+        <ul>
+          <li><button data-policy="envios">Envíos</button></li>
+          <li><button data-policy="cambios">Cambios y devoluciones</button></li>
+          <li><button data-policy="talles">Guía de talles</button></li>
+          <li><button data-policy="cuidado">Cuidado del lino</button></li>
+          <li><button data-policy="privacidad">Privacidad</button></li>
+          <li><button data-policy="terminos">Términos y condiciones</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li id="footAddress"></li>
+          <li><a href="#" class="wa-link">WhatsApp</a></li>
+          <li><a id="mailLink"></a></li>
+          <li id="footHours"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Niccolò. Todos los derechos reservados.</span>
+      <div class="payments"><span>VISA</span><span>MASTERCARD</span><span>BANCARD</span><span>TRANSFERENCIA</span><span>QR</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CARRITO ================= -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras">
+  <div class="drawer-head">
+    <h3>Tu carrito</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="ship-bar" id="shipBar"></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="totals">
+      <div><span>Subtotal</span><span id="subtotal"></span></div>
+      <div><span>Envío</span><span id="shipping"></span></div>
+      <div class="grand"><span>Total</span><span id="total"></span></div>
+    </div>
+    <button class="btn btn-dark btn-block" id="checkoutBtn">Finalizar compra</button>
+    <p class="note">Tu pedido se confirma por WhatsApp con un asesor.</p>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="icon-btn modal-close" id="modalClose" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastView">Ver carrito</button></div>
+
+<a class="wa-float wa-link" href="#" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+/* =========================================================
+   2. DATOS DE LA TIENDA — edita aquí
+   ========================================================= */
+const STORE = {
+  whatsapp: '595981881496',            // número de WhatsApp de la tienda
+  email: 'hola@niccolo.com.py',        // ← correo real
+  address: 'Asunción, Paraguay',       // ← dirección exacta del local
+  hours: 'Lun a Sáb · 9 a 19 h',
+  mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x945da7b45754f493:0xbc64fe2d33a71e14?entry=s&hl=es-py',
+  currency: 'Gs.',
+  freeShippingFrom: 500000,
+  shippingCost: 30000,
+  storageKey: 'niccolo_cart_v2'
+};
+
+/* Destacadas = las historias destacadas del Instagram */
+const HIGHLIGHTS = [
+  { label:'Camisas',     action:'filter:Camisas' },
+  { label:'Lino Pants',  action:'filter:Lino Pants' },
+  { label:'Shorts',      action:'filter:Shorts' },
+  { label:'Sandalias',   action:'filter:Sandalias' },
+  { label:'Gift Card',   action:'#gift' },
+  { label:'Ubicación',   action:'#local' },
+  { label:'Información', action:'policy:envios' }
+];
+
+const COLLECTIONS = [
+  { name:'Camisas de lino', sub:'Summer ’27',        filter:'Camisas',    img:'img/camisa-lino.jpg' },
+  { name:'Lino Pants',      sub:'Tres tonos', filter:'Lino Pants', img:'img/pants-trio.jpg' },
+  { name:'Rayadas',         sub:'Cuello mao',        filter:'Camisas',    img:'img/rayadas-dobladas.jpg' },
+  { name:'Sandalias',       sub:'Summer ’27',        filter:'Sandalias',  img:'img/sandalias.jpg' },
+  { name:'Chocolate + Marfil', sub:'Sets',           filter:'Sets',       img:'img/chocolate-marfil.jpg' }
+];
+
+/* Frases tomadas de los posts tipográficos de la marca */
+const QUOTES = [
+  'Valora también lo que <b>no tiene precio</b>',
+  'Un paso a la vez <b>para lograr lo que te propongas</b>',
+  'Cuando vos confiás en vos mismo, <b>no hay nada que te pare</b>',
+  'Nunca es tarde <b>para cumplir un sueño</b>',
+  'Tomate un tiempo <b>para agradecer</b>'
+];
+
+/* Productos — PRECIOS DE EJEMPLO: reemplázalos por los reales.
+   img: ruta de la foto (carpeta img/). Si está vacío se dibuja una ilustración. */
+const PRODUCTS = [
+  { id:1,  name:'Camisa de lino Arena',      cat:'Camisas',    price:349000, old:null,   tag:'Nuevo', sizes:['S','M','L','XL'],   colors:['#d9cbb5','#f3eee4','#b9b2a6'], img:'img/camisa-lino.jpg' },
+  { id:2,  name:'Camisa rayada cuello mao',  cat:'Camisas',    price:329000, old:null,   tag:'',      sizes:['S','M','L','XL'],   colors:['#cfc3b0','#a8b0a0'],           img:'img/rayadas-dobladas.jpg' },
+  { id:3,  name:'Camisa de lino Bordó',      cat:'Camisas',    price:349000, old:null,   tag:'Holiday',sizes:['S','M','L','XL'],  colors:['#6b1e23'],                     img:'img/bordo-camisa.jpg' },
+  { id:4,  name:'Lino Pants',                cat:'Lino Pants', price:289000, old:null,   tag:'Nuevo', sizes:['38','40','42','44'], colors:['#1f1c19','#d9cbb5','#b9b6ae'], img:'img/pants-trio.jpg' },
+  { id:5,  name:'Camisa rayada Riviera',     cat:'Camisas',    price:329000, old:null,   tag:'',      sizes:['S','M','L','XL'],   colors:['#e0d6c6','#b8c0ae','#cbb9a4'], img:'img/rayadas-colgadas.jpg' },
+  { id:6,  name:'Set Marfil + Piedra',       cat:'Sets',       price:589000, old:638000, tag:'Sale',  sizes:['S','M','L','XL'],   colors:['#f3eee4','#4f4b45'],           img:'img/conjunto.jpg' },
+  { id:7,  name:'Sandalias Summer ’27',      cat:'Sandalias',  price:259000, old:null,   tag:'Nuevo', sizes:['39','40','41','42','43','44'], colors:['#cdb48f','#5b5e45','#1f1c19','#e6ddd0'], img:'img/sandalias.jpg' },
+  { id:8,  name:'Set Bordó + Piedra',        cat:'Sets',       price:599000, old:638000, tag:'Sale',  sizes:['S','M','L','XL'],   colors:['#6b1e23','#d6d2c8'],           img:'img/bordo-set.jpg' },
+  { id:9,  name:'Set Chocolate + Marfil',    cat:'Sets',       price:579000, old:null,   tag:'',      sizes:['S','M','L','XL'],   colors:['#4a3428','#f3eee4'],           img:'img/chocolate-marfil.jpg' },
+  { id:10, name:'Shorts de lino',            cat:'Shorts',     price:219000, old:null,   tag:'Nuevo', sizes:['38','40','42','44'], colors:['#d9cbb5','#f3eee4','#4a3428'], img:'', type:'shorts' },
+  { id:11, name:'Shorts de lino con cordón', cat:'Shorts',     price:199000, old:229000, tag:'Sale',  sizes:['S','M','L','XL'],   colors:['#b9b6ae','#1f1c19'],           img:'', type:'shorts' },
+  { id:12, name:'Camisa rayada detalle',     cat:'Camisas',    price:329000, old:null,   tag:'',      sizes:['S','M','L','XL'],   colors:['#d9cbb5'],                     img:'img/rayada-detalle.jpg' }
+];
+/* Gift cards (no aparecen en la grilla, se agregan desde su sección) */
+const GIFT_AMOUNTS = [200000, 300000, 500000, 1000000];
+GIFT_AMOUNTS.forEach((a,i) => PRODUCTS.push({ id:100+i, name:'Gift Card Niccolò', cat:'Gift Card', price:a, sizes:[], colors:[], img:'img/giftcard.jpg', hidden:true }));
+
+const INSTA = [
+  { img:'img/holiday.jpg' }, { img:'img/modelo.jpg' },
+  { text:'Valora también lo que <b>no tiene precio</b>' },
+  { img:'img/rayada-detalle.jpg' }, { img:'img/bordo-set.jpg' }, { img:'img/sandalias.jpg' }
+];
+
+const POLICIES = {
+  envios:{ t:'Envíos', b:`<p>Enviamos a todo Paraguay.</p><ul><li><b>Asunción y Gran Asunción:</b> 24 a 48 h hábiles.</li><li><b>Interior:</b> 48 a 72 h hábiles por transportadora.</li><li>Envío sin costo en compras desde Gs. 500.000; para montos menores, Gs. 30.000.</li><li>También podés retirar gratis en nuestro local.</li></ul>`},
+  cambios:{ t:'Cambios y devoluciones', b:`<ul><li>15 días desde que recibís tu pedido para solicitar un cambio.</li><li>La prenda debe estar sin uso, con etiquetas y en su empaque.</li><li>Productos en Sale: solo cambio de talle.</li><li>Las Gift Cards no tienen cambio ni devolución.</li><li>Coordiná tu cambio por WhatsApp con tu número de pedido.</li></ul>`},
+  talles:{ t:'Guía de talles', b:`<p><b>Camisas</b> (contorno de pecho):</p><ul><li>S: 92–96 cm · M: 97–102 cm · L: 103–108 cm · XL: 109–114 cm</li></ul><p><b>Lino Pants y Shorts</b> (cintura): 38 ≈ 76 cm · 40 ≈ 80 cm · 42 ≈ 84 cm · 44 ≈ 88 cm.</p><p><b>Sandalias:</b> numeración brasileña/paraguaya estándar, del 39 al 44.</p><p>¿Dudas? Te asesoramos por WhatsApp.</p>`},
+  cuidado:{ t:'Cuidado del lino', b:`<ul><li>Lavar a mano o en ciclo delicado con agua fría.</li><li>No usar secadora: secar a la sombra, estirado.</li><li>Planchar a temperatura media con la prenda levemente húmeda.</li><li>Las arrugas naturales son parte del encanto del lino: <i>sprezzatura</i>.</li></ul>`},
+  privacidad:{ t:'Privacidad', b:`<p>Usamos tus datos solo para procesar pedidos, coordinar envíos y, si lo autorizás, enviarte novedades del Niccolò Club. No compartimos tu información con terceros con fines comerciales.</p>`},
+  terminos:{ t:'Términos y condiciones', b:`<p>Precios en guaraníes con IVA incluido. El pedido queda confirmado al verificar el pago y el stock. Los colores pueden variar levemente según la pantalla.</p>`}
+};
+
+/* =========================================================
+   3. LÓGICA
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const fmt = n => `${STORE.currency} ${n.toLocaleString('es-PY')}`;
+const waUrl = (msg='') => `https://wa.me/${STORE.whatsapp}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
+const find = id => PRODUCTS.find(p => p.id === id);
+
+const ILLUS = {
+  shorts:'<svg viewBox="0 0 100 100" fill="none" stroke="#4a3428" stroke-width="1.6" stroke-linejoin="round"><path d="M27 24h46l6 48H56l-6-28-6 28H21z"/><path d="M27 33h46M46 24v8M54 24v8M47 33q3 6 6 0"/></svg>'
+};
+const media = (p, cls='') => p.img
+  ? `<img src="${p.img}" alt="${p.name}" loading="lazy">`
+  : `<div class="ph sun">${ILLUS[p.type]||''}</div>`;
+
+/* ---------- Destacadas (círculos con texto curvo) ---------- */
+$('#highlights').innerHTML = HIGHLIGHTS.map((h,i) => `
+  <button class="hl" data-action="${h.action}">
+    <span class="hl-circle">
+      <svg viewBox="0 0 100 100">
+        <defs><path id="arc${i}" d="M 18,50 A 32,32 0 0 0 82,50"/></defs>
+        <circle cx="50" cy="50" r="46" fill="#fff" stroke="#4a3428" stroke-width="3.2"/>
+        <text font-family="Cormorant Garamond, Georgia, serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#1f1c19">
+          <textPath href="#arc${i}" startOffset="50%" text-anchor="middle">${h.label.toUpperCase()}</textPath>
+        </text>
+      </svg>
+    </span>
+    ${h.label}
+  </button>`).join('');
+
+/* ---------- Colecciones ---------- */
+$('#collectionsGrid').innerHTML = COLLECTIONS.map(c => `
+  <a class="coll sun" href="#tienda" data-filter="${c.filter}">
+    <img src="${c.img}" alt="${c.name}" loading="lazy">
+    <div class="coll-info"><div><small>${c.sub}</small><h3>${c.name}</h3></div><span class="arrow">Ver</span></div>
+  </a>`).join('');
+
+/* ---------- Frases rotativas ---------- */
+let qi = 0;
+const qEl = $('#quoteText');
+qEl.innerHTML = QUOTES[0];
+setInterval(() => {
+  qEl.style.opacity = 0;
+  setTimeout(() => { qi = (qi+1) % QUOTES.length; qEl.innerHTML = QUOTES[qi]; qEl.style.opacity = 1; }, 600);
+}, 5000);
+
+/* ---------- Tienda ---------- */
+const FILTERS = ['Todo','Nuevo','Camisas','Lino Pants','Shorts','Sandalias','Sets','Sale'];
+let currentFilter = 'Todo';
+function renderFilters(){
+  $('#filters').innerHTML = FILTERS.map(f => `<button class="filter ${f===currentFilter?'active':''}" data-f="${f}">${f}</button>`).join('');
+}
+function renderProducts(){
+  const list = PRODUCTS.filter(p => !p.hidden).filter(p =>
+    currentFilter==='Todo' ? true :
+    ['Nuevo','Sale'].includes(currentFilter) ? p.tag===currentFilter : p.cat===currentFilter);
+  $('#products').innerHTML = list.map((p,i) => `
+    <article class="product" style="animation-delay:${i*45}ms">
+      <div class="p-media">
+        ${p.tag ? `<span class="badge ${p.tag==='Sale'?'sale':''}">${p.tag==='Sale' ? '−'+Math.round((1-p.price/p.old)*100)+'%' : p.tag}</span>` : ''}
+        ${media(p)}
+        <div class="quick">
+          <div class="quick-label">Elegí tu talle</div>
+          <div class="sizes">${p.sizes.map(s=>`<button class="size" data-id="${p.id}" data-size="${s}">${s}</button>`).join('')}</div>
+        </div>
+      </div>
+      <h3 class="p-name">${p.name}</h3>
+      <div class="p-meta"><span class="p-cat">${p.cat}</span><span class="price">${p.old?`<s>${fmt(p.old)}</s>`:''}${fmt(p.price)}</span></div>
+      <div class="swatches">${p.colors.map(c=>`<span class="swatch" style="background:${c}"></span>`).join('')}</div>
+      <div class="mobile-add">
+        <select aria-label="Talle" id="sz-${p.id}">${p.sizes.map(s=>`<option>${s}</option>`).join('')}</select>
+        <button class="btn btn-dark" data-add="${p.id}">Agregar</button>
+      </div>
+    </article>`).join('') || '<p style="color:var(--muted)">Pronto más productos en esta categoría.</p>';
+}
+function setFilter(f){ currentFilter = f; renderFilters(); renderProducts(); }
+
+/* ---------- Gift card ---------- */
+let giftIdx = 2;
+function renderAmounts(){
+  $('#amounts').innerHTML = GIFT_AMOUNTS.map((a,i) => `<button class="amount ${i===giftIdx?'active':''}" data-amount="${i}">${fmt(a)}</button>`).join('');
+}
+$('#addGift').onclick = () => addToCart(100+giftIdx, 'Digital / sobre lacrado');
+
+/* ---------- Clicks globales ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const f = t.closest('[data-f]'); if (f) setFilter(f.dataset.f);
+  const l = t.closest('[data-filter]'); if (l) setFilter(l.dataset.filter);
+  const s = t.closest('.size'); if (s) addToCart(+s.dataset.id, s.dataset.size);
+  const a = t.closest('[data-add]'); if (a) addToCart(+a.dataset.add, $('#sz-'+a.dataset.add).value);
+  const pol = t.closest('[data-policy]'); if (pol) openPolicy(pol.dataset.policy);
+  const am = t.closest('[data-amount]'); if (am) { giftIdx = +am.dataset.amount; renderAmounts(); }
+  const hl = t.closest('[data-action]');
+  if (hl) {
+    const act = hl.dataset.action;
+    if (act.startsWith('filter:')) { setFilter(act.slice(7)); $('#tienda').scrollIntoView(); }
+    else if (act.startsWith('policy:')) openPolicy(act.slice(7));
+    else $(act).scrollIntoView();
+  }
+});
+
+/* ---------- Carrito ---------- */
+let cart = [];
+try { cart = (JSON.parse(localStorage.getItem(STORE.storageKey)) || []).filter(i => find(i.id)); } catch { cart = []; }
+const save = () => { try { localStorage.setItem(STORE.storageKey, JSON.stringify(cart)); } catch {} };
+const subtotal = () => cart.reduce((t,i) => t + find(i.id).price * i.qty, 0);
+const physical = () => cart.some(i => find(i.id).cat !== 'Gift Card');
+const shippingFor = sub => (!physical() || sub >= STORE.freeShippingFrom) ? 0 : STORE.shippingCost;
+
+function addToCart(id, size){
+  const item = cart.find(i => i.id===id && i.size===size);
+  item ? item.qty++ : cart.push({ id, size, qty:1 });
+  save(); renderCart();
+  const p = find(id);
+  toast(`${p.name}${p.cat==='Gift Card' ? ' '+fmt(p.price) : ' · '+size} agregado`);
+}
+function changeQty(idx, d){ cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx,1); save(); renderCart(); }
+function removeItem(idx){ cart.splice(idx,1); save(); renderCart(); }
+
+function renderCart(){
+  const count = cart.reduce((t,i) => t+i.qty, 0);
+  $('#cartCount').textContent = count;
+  $('#cartCount').classList.toggle('show', count > 0);
+  const sub = subtotal(), ship = shippingFor(sub), missing = Math.max(0, STORE.freeShippingFrom - sub);
+  $('#shipBar').innerHTML = (sub===0 ? `Envío sin costo desde <b>${fmt(STORE.freeShippingFrom)}</b>`
+      : missing>0 && physical() ? `Te faltan <b>${fmt(missing)}</b> para el envío sin costo`
+      : `Tu pedido tiene <b>envío sin costo</b>`)
+    + `<div class="ship-track"><div class="ship-fill" style="width:${Math.min(100, sub/STORE.freeShippingFrom*100)}%"></div></div>`;
+
+  if (!cart.length){
+    $('#cartItems').innerHTML = `<div class="empty"><p>Tu carrito está vacío</p><button class="btn btn-dark" onclick="closeCart();document.getElementById('tienda').scrollIntoView()">Ir a la tienda</button></div>`;
+    $('#cartFoot').style.display = 'none';
+    return;
+  }
+  $('#cartItems').innerHTML = cart.map((i,idx) => {
+    const p = find(i.id);
+    return `<div class="line">
+      <div class="line-img">${p.img ? `<img src="${p.img}" alt="">` : ILLUS[p.type]||''}</div>
+      <div>
+        <h5>${p.name}</h5>
+        <small>${p.cat==='Gift Card' ? 'Valor: '+fmt(p.price) : 'Talle '+i.size+' · '+fmt(p.price)}</small>
+        <div class="qty"><button onclick="changeQty(${idx},-1)" aria-label="Restar">−</button><span>${i.qty}</span><button onclick="changeQty(${idx},1)" aria-label="Sumar">+</button></div>
+      </div>
+      <div class="line-right"><span>${fmt(p.price*i.qty)}</span><button class="remove" onclick="removeItem(${idx})">Quitar</button></div>
+    </div>`;
+  }).join('');
+  $('#cartFoot').style.display = 'block';
+  $('#subtotal').textContent = fmt(sub);
+  $('#shipping').textContent = ship ? fmt(ship) : 'Sin costo';
+  $('#total').textContent = fmt(sub + ship);
+}
+
+const openCart = () => { $('#drawer').classList.add('open'); $('#overlay').classList.add('open'); document.body.style.overflow='hidden'; };
+function closeCart(){ $('#drawer').classList.remove('open'); $('#overlay').classList.remove('open'); document.body.style.overflow=''; }
+$('#cartBtn').onclick = openCart;
+$('#closeCart').onclick = closeCart;
+$('#overlay').onclick = () => { closeCart(); closeMenu(); closeModal(); };
+
+/* ---------- Checkout por WhatsApp ---------- */
+$('#checkoutBtn').onclick = () => {
+  closeCart();
+  const sub = subtotal(), ship = shippingFor(sub);
+  const lineTxt = i => { const p = find(i.id); return `${i.qty}× ${p.name} ${p.cat==='Gift Card' ? '('+fmt(p.price)+')' : '(Talle '+i.size+')'}`; };
+  openModal(`
+    <h3>Finalizar compra</h3>
+    <div class="summary-mini">
+      ${cart.map(i => `<div><span>${lineTxt(i)}</span><span>${fmt(find(i.id).price*i.qty)}</span></div>`).join('')}
+      <div><span>Envío</span><span>${ship ? fmt(ship) : 'Sin costo'}</span></div>
+      <div style="font-weight:500;border-top:1px solid var(--line);margin-top:.4rem;padding-top:.5rem"><span>Total</span><span>${fmt(sub+ship)}</span></div>
+    </div>
+    <form id="checkoutForm" class="form-grid">
+      <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input name="tel" required type="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label>
+      <label>Ciudad<input name="ciudad" required placeholder="Asunción"></label>
+      <label>Dirección o referencia<input name="dir" placeholder="Opcional si retirás en el local"></label>
+      <label>Entrega<select name="entrega"><option>Envío a domicilio</option><option>Retiro en el local</option></select></label>
+      <label>Forma de pago<select name="pago"><option>Transferencia bancaria</option><option>Tarjeta (link de pago)</option><option>QR</option><option>Efectivo contra entrega</option></select></label>
+      <button class="btn btn-dark btn-block" type="submit">Enviar pedido por WhatsApp</button>
+    </form>`);
+  $('#checkoutForm').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    const msg = `¡Hola Niccolò! Quiero hacer este pedido:\n\n${cart.map(i => '• '+lineTxt(i)+' — '+fmt(find(i.id).price*i.qty)).join('\n')}\n\nSubtotal: ${fmt(sub)}\nEnvío: ${ship ? fmt(ship) : 'Sin costo'}\n*Total: ${fmt(sub+ship)}*\n\nNombre: ${d.nombre}\nTeléfono: ${d.tel}\nCiudad: ${d.ciudad}\nDirección: ${d.dir || '-'}\nEntrega: ${d.entrega}\nPago: ${d.pago}`;
+    window.open(waUrl(msg), '_blank');
+    cart = []; save(); renderCart();
+    openModal(`<h3>Gracias, ${d.nombre.split(' ')[0]}</h3><p>Abrimos WhatsApp con el detalle de tu pedido. Un asesor te confirmará stock, pago y entrega en breve.</p><p class="spaced" style="font-size:.62rem;margin-top:1.6rem">Designed for you · Niccolò</p>`);
+  };
+};
+
+/* ---------- Modales, toast, menú ---------- */
+function openModal(html){ $('#modalContent').innerHTML = html; $('#modal').classList.add('open'); $('#overlay').classList.add('open'); }
+function closeModal(){ $('#modal').classList.remove('open'); if (!$('#drawer').classList.contains('open') && !$('#navLinks').classList.contains('open')) $('#overlay').classList.remove('open'); }
+function openPolicy(k){ const p = POLICIES[k]; openModal(`<h3>${p.t}</h3>${p.b}`); }
+$('#modalClose').onclick = closeModal;
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+
+let tt;
+function toast(msg){ $('#toastMsg').textContent = msg; $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 2800); }
+$('#toastView').onclick = () => { $('#toast').classList.remove('show'); openCart(); };
+
+function closeMenu(){ $('#navLinks').classList.remove('open'); if (!$('#drawer').classList.contains('open')) $('#overlay').classList.remove('open'); }
+$('#menuBtn').onclick = () => { $('#navLinks').classList.add('open'); $('#overlay').classList.add('open'); };
+$('#navClose').onclick = closeMenu;
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeCart(); closeMenu(); } });
+
+/* ---------- Instagram, Club, datos de contacto ---------- */
+$('#instaGrid').innerHTML = INSTA.map(it => it.img
+  ? `<a class="insta-item sun" href="https://www.instagram.com/niccolo.py/" target="_blank" rel="noopener"><img src="${it.img}" alt="Post de Niccolò" loading="lazy"></a>`
+  : `<a class="insta-item text" href="https://www.instagram.com/niccolo.py/" target="_blank" rel="noopener"><p class="spaced">${it.text}</p><small class="spaced">Niccolò</small></a>`).join('');
+$('#clubForm').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Bienvenido al Niccolò Club'); };
+
+document.querySelectorAll('.wa-link').forEach(a => { a.href = waUrl('¡Hola Niccolò! Quisiera hacer una consulta.'); a.target = '_blank'; a.rel = 'noopener'; });
+const waPretty = '+' + STORE.whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4');
+$('#waDisplay').textContent = waPretty;
+$('#storeAddress').textContent = $('#footAddress').textContent = STORE.address;
+$('#storeHours').textContent = $('#footHours').textContent = STORE.hours;
+$('#mailLink').textContent = STORE.email; $('#mailLink').href = 'mailto:' + STORE.email;
+$('#mapsBtn').href = STORE.mapsUrl;
+document.getElementById('storeAddress').innerHTML = `<a href="${STORE.mapsUrl}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">${STORE.address}</a>`;
+$('#year').textContent = new Date().getFullYear();
+
+renderFilters(); renderProducts(); renderAmounts(); renderCart();
+</script>
+</body>
+</html>
